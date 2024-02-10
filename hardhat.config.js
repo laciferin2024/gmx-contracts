@@ -5,6 +5,8 @@ require('@typechain/hardhat')
 
 
 const {config } = require("dotenv")
+var ethers = require("ethers").ethers;
+var task = require("hardhat/config").task;
 
 const ENV_FILE = process.env.CONFIG || "./.env";
 
@@ -15,9 +17,7 @@ config({path: ENV_FILE})
 
 const NETWORK = process.env.NETWORK || "hardhat";
 const INFURA_KEY = process.env.INFURA_KEY || "";
-const getEnvAccounts = (DEFAULT_DEPLOYER_KEY) => {
-  return [DEFAULT_DEPLOYER_KEY];
-};
+
 
 // This is a sample Hardhat task. To learn how to create your own go to
 // https://hardhat.org/guides/create-task.html
