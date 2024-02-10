@@ -3,28 +3,18 @@ require("@nomiclabs/hardhat-etherscan")
 require("hardhat-contract-sizer")
 require('@typechain/hardhat')
 
-const {
-  BSC_URL,
-  BSC_DEPLOY_KEY,
-  BSCSCAN_API_KEY,
-  POLYGONSCAN_API_KEY,
-  SNOWTRACE_API_KEY,
-  ARBISCAN_API_KEY,
-  ETHERSCAN_API_KEY,
-  BSC_TESTNET_URL,
-  BSC_TESTNET_DEPLOY_KEY,
-  ARBITRUM_TESTNET_DEPLOY_KEY,
-  ARBITRUM_TESTNET_URL,
-  ARBITRUM_DEPLOY_KEY,
-  ARBITRUM_URL,
-  AVAX_DEPLOY_KEY,
-  AVAX_URL,
-  POLYGON_DEPLOY_KEY,
-  POLYGON_URL,
-  MAINNET_URL,
-  MAINNET_DEPLOY_KEY
-} = require("./env.json")
 
+const {config } = require("dotenv")
+
+const ENV_FILE = process.env.CONFIG || "./.env";
+
+console.log(`ENV_FILE is ${ENV_FILE}`);
+
+config({path: ENV_FILE})
+
+
+const NETWORK = process.env.NETWORK || "hardhat";
+const INFURA_KEY = process.env.INFURA_KEY || "";
 const getEnvAccounts = (DEFAULT_DEPLOYER_KEY) => {
   return [DEFAULT_DEPLOYER_KEY];
 };
@@ -62,62 +52,15 @@ task("processFees", "Processes fees")
  */
 module.exports = {
   networks: {
-    localhost: {
-      timeout: 120000
-    },
+    // localhost: {
+    //   timeout: 120000
+    // },
     hardhat: {
       allowUnlimitedContractSize: true
     },
-    bsc: {
-      url: BSC_URL,
-      chainId: 56,
-      gasPrice: 10000000000,
-      accounts: getEnvAccounts(BSC_DEPLOY_KEY)
-    },
-    testnet: {
-      url: BSC_TESTNET_URL,
-      chainId: 97,
-      gasPrice: 20000000000,
-      accounts: getEnvAccounts(BSC_TESTNET_DEPLOY_KEY)
-    },
-    arbitrumTestnet: {
-      url: ARBITRUM_TESTNET_URL,
-      gasPrice: 10000000000,
-      chainId: 421611,
-      accounts: getEnvAccounts(ARBITRUM_TESTNET_DEPLOY_KEY)
-    },
-    arbitrum: {
-      url: ARBITRUM_URL,
-      gasPrice: 30000000000,
-      chainId: 42161,
-      accounts: getEnvAccounts(ARBITRUM_DEPLOY_KEY)
-    },
-    avax: {
-      url: AVAX_URL,
-      gasPrice: 3000000000000,
-      chainId: 43114,
-      accounts: getEnvAccounts(AVAX_DEPLOY_KEY)
-    },
-    polygon: {
-      url: POLYGON_URL,
-      gasPrice: 100000000000,
-      chainId: 137,
-      accounts: getEnvAccounts(POLYGON_DEPLOY_KEY)
-    },
-    mainnet: {
-      url: MAINNET_URL,
-      gasPrice: 50000000000,
-      accounts: getEnvAccounts(MAINNET_DEPLOY_KEY)
-    }
   },
   etherscan: {
-    apiKey: {
-      mainnet: MAINNET_DEPLOY_KEY,
-      arbitrumOne: ARBISCAN_API_KEY,
-      avalanche: SNOWTRACE_API_KEY,
-      bsc: BSCSCAN_API_KEY,
-      polygon: POLYGONSCAN_API_KEY,
-    }
+    apiKey: process.env.ETHERSCAN_API_KEY,
   },
   solidity: {
     version: "0.6.12",
