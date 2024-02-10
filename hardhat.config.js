@@ -50,7 +50,7 @@ task("processFees", "Processes fees")
 /**
  * @type import('hardhat/config').HardhatUserConfig
  */
-module.exports = {
+const config= {
   networks: {
     // localhost: {
     //   timeout: 120000
@@ -76,3 +76,5 @@ module.exports = {
     target: "ethers-v5",
   },
 }
+
+module.exports = config
