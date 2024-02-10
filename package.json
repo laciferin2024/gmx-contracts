@@ -10,8 +10,8 @@
     "compile": "hardhat compile",
     "typechain": "hardhat typechain"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Hiro <laciferin@gmail.com>",
+  "license": "MIT",
   "devDependencies": {
     "@nomiclabs/hardhat-ethers": "^2.0.1",
     "@nomiclabs/hardhat-etherscan": "^3.0.3",
