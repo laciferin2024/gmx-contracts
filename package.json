@@ -1,7 +1,7 @@
 {
   "name": "hiro-gmx",
   "version": "2.0.0",
-  "description": "pfg's gmx contracts",
+  "description": "Hiro developed these the gmx contracts for pfg. GMX Contract version 2.0.0",
   "files": [
     "contracts/**/*.sol"
   ],
@@ -38,5 +38,17 @@
     "express": "^4.18.2",
     "get-all-files": "^4.1.0",
     "solidity-code-metrics": "^0.0.25"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=6.0.0",
+    "pnpm": ">=8.6.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nasfame/gmx-contracts"
+  },
+  "bugs": {
+    "url": "https://github.com/Nasfame/gmx-contracts/issues"
   }
 }
