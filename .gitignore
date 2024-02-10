@@ -25,3 +25,7 @@ artifacts
 artifacts-v2/build-info
 
 .idea/
+
+.env
+*.env
+.env.*
