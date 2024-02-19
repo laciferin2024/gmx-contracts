@@ -4,7 +4,7 @@ require("hardhat-contract-sizer")
 require('@typechain/hardhat')
 
 
-const {config } = require("dotenv")
+const dotenv = require("dotenv")
 var ethers = require("ethers").ethers;
 var task = require("hardhat/config").task;
 
@@ -12,7 +12,7 @@ const ENV_FILE = process.env.CONFIG || "./.env";
 
 console.log(`ENV_FILE is ${ENV_FILE}`);
 
-config({path: ENV_FILE})
+dotenv.config({path: ENV_FILE})
 
 
 const NETWORK = process.env.NETWORK || "hardhat";
